@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/admin.css" />
+</head>
+<body>
+
+<!-- ── Login Screen ───────────────────────────────────────────────────────── -->
+<div id="login-screen">
+  <div class="login-card">
+    <div class="login-logo">
+      <h1>Portfolio Admin</h1>
+      <p>Sign in to manage your portfolio</p>
+    </div>
+    <form class="login-form" id="login-form">
+      <div class="form-group">
+        <label for="login-user">Username</label>
+        <input type="text" id="login-user" placeholder="admin" required autocomplete="username" />
+      </div>
+      <div class="form-group">
+        <label for="login-pass">Password</label>
+        <input type="password" id="login-pass" placeholder="••••••••" required autocomplete="current-password" />
+      </div>
+      <p class="login-error" id="login-error">Invalid credentials. Please try again.</p>
+      <button type="submit" class="btn btn-primary btn-full">Sign In</button>
+    </form>
+  </div>
+</div>
+
+<!-- ── App ────────────────────────────────────────────────────────────────── -->
+<div id="app">
+
+  <!-- Sidebar -->
+  <nav id="sidebar">
+    <div class="sidebar-header">
+      <h2>Portfolio Admin</h2>
+      <p id="sidebar-user">admin</p>
+    </div>
+    <div class="sidebar-nav">
+      <div class="nav-item active" data-section="dashboard"><span class="icon">🏠</span>Dashboard</div>
+      <div class="nav-item" data-section="portfolio"><span class="icon">👤</span>Portfolio Info</div>
+      <div class="nav-item" data-section="projects"><span class="icon">🚀</span>Projects</div>
+      <div class="nav-item" data-section="skills"><span class="icon">⚡</span>Skills</div>
+      <div class="nav-item" data-section="certificates"><span class="icon">🏆</span>Certificates</div>
+      <div class="nav-item" data-section="education"><span class="icon">🎓</span>Education</div>
+      <div class="nav-item" data-section="services"><span class="icon">💼</span>Services</div>
+      <div class="nav-item" data-section="gallery"><span class="icon">📷</span>Gallery</div>
+      <div class="nav-item" data-section="resume"><span class="icon">📄</span>Resume</div>
+      <div class="nav-item" data-section="messages"><span class="icon">✉️</span>Messages<span class="msg-badge" id="msg-badge" style="display:none">0</span></div>
+      <div class="nav-item" data-section="theme"><span class="icon">🎨</span>Theme Studio</div>
+      <div class="nav-item" data-section="sections"><span class="icon">🗂</span>Sections</div>
+    </div>
+    <div class="sidebar-footer">
+      <button class="logout-btn" id="logout-btn">🚪 Logout</button>
+    </div>
+  </nav>
+
+  <!-- Main -->
+  <div id="main-content">
+    <div class="topbar">
+      <div class="topbar-title" id="topbar-title">Dashboard</div>
+      <div class="topbar-right">
+        <span class="topbar-admin" id="topbar-admin">admin</span>
+        <a href="/" target="_blank" class="portfolio-link">↗ View Portfolio</a>
+      </div>
+    </div>
+
+    <div class="page-content">
+
+      <!-- Dashboard -->
+      <div class="section-page active" id="page-dashboard">
+        <div class="dash-stats" id="dash-stats">
+          <div class="dash-stat"><div class="dash-stat-icon">🚀</div><div><div class="dash-stat-num" id="ds-projects">—</div><div class="dash-stat-label">Projects</div></div></div>
+          <div class="dash-stat"><div class="dash-stat-icon">⚡</div><div><div class="dash-stat-num" id="ds-skills">—</div><div class="dash-stat-label">Skills</div></div></div>
+          <div class="dash-stat"><div class="dash-stat-icon">🏆</div><div><div class="dash-stat-num" id="ds-certs">—</div><div class="dash-stat-label">Certificates</div></div></div>
+          <div class="dash-stat"><div class="dash-stat-icon">✉️</div><div><div class="dash-stat-num" id="ds-msgs">—</div><div class="dash-stat-label">Messages</div></div></div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Recent Messages</th><th>Email</th><th>Subject</th><th>Date</th><th>Status</th></tr></thead>
+            <tbody id="dash-messages"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Portfolio Info -->
+      <div class="section-page" id="page-portfolio">
+        <div class="section-header"><h2>Portfolio Information</h2><button class="btn btn-primary" id="save-portfolio-btn">💾 Save Changes</button></div>
+        <div class="table-wrap" style="padding:24px">
+          <div class="profile-photo-section">
+            <div class="profile-photo-preview" id="profile-photo-preview">👤</div>
+            <div>
+              <div style="font-weight:600;margin-bottom:6px">Profile Photo</div>
+              <label for="profile-photo-input" class="btn btn-ghost btn-sm">Upload Photo</label>
+              <input type="file" id="profile-photo-input" accept="image/*" style="display:none" />
+              <div style="font-size:0.75rem;color:var(--muted);margin-top:4px">JPG, PNG — max 5MB</div>
+            </div>
+          </div>
+          <div class="portfolio-form-grid">
+            <div class="form-group"><label>Full Name</label><input type="text" id="pf-name" placeholder="Natasha Shyamsundar Oza" /></div>
+            <div class="form-group"><label>Title / Role</label><input type="text" id="pf-title" placeholder="AI/ML Developer" /></div>
+            <div class="form-group" style="grid-column:1/-1"><label>Tagline</label><input type="text" id="pf-tagline" placeholder="Building intelligent solutions..." /></div>
+            <div class="form-group" style="grid-column:1/-1"><label>Bio</label><textarea id="pf-bio" style="min-height:120px" placeholder="Write about yourself..."></textarea></div>
+            <div class="form-group"><label>Email</label><input type="email" id="pf-email" placeholder="you@example.com" /></div>
+            <div class="form-group"><label>Phone</label><input type="text" id="pf-phone" placeholder="+91 ..." /></div>
+            <div class="form-group"><label>Location</label><input type="text" id="pf-location" placeholder="Mumbai, India" /></div>
+            <div class="form-group"><label>GitHub URL</label><input type="url" id="pf-github" placeholder="https://github.com/..." /></div>
+            <div class="form-group"><label>LinkedIn URL</label><input type="url" id="pf-linkedin" placeholder="https://linkedin.com/in/..." /></div>
+            <div class="form-group"><label>Twitter URL</label><input type="url" id="pf-twitter" placeholder="https://twitter.com/..." /></div>
+            <div class="form-group"><label>Years Experience</label><input type="number" id="pf-exp" placeholder="3" /></div>
+            <div class="form-group"><label>Projects Count (stats)</label><input type="number" id="pf-projects" placeholder="20" /></div>
+            <div class="form-group"><label>Clients Count (stats)</label><input type="number" id="pf-clients" placeholder="10" /></div>
+          </div>
+          <div style="margin-top:20px">
+            <label style="font-size:0.82rem;font-weight:600;color:var(--text);display:block;margin-bottom:8px">Animated Role Titles (hero typewriter)</label>
+            <div class="role-list" id="role-list"></div>
+            <button class="btn btn-ghost btn-sm" id="add-role-btn" style="margin-top:8px">+ Add Role</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Projects -->
+      <div class="section-page" id="page-projects">
+        <div class="section-header"><h2>Projects</h2><button class="btn btn-primary" id="add-project-btn">+ Add Project</button></div>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Image</th><th>Title</th><th>Tech Stack</th><th>Featured</th><th>Actions</th></tr></thead>
+          <tbody id="projects-table"></tbody>
+        </table></div>
+      </div>
+
+      <!-- Skills -->
+      <div class="section-page" id="page-skills">
+        <div class="section-header"><h2>Skills</h2><button class="btn btn-primary" id="add-skill-btn">+ Add Skill</button></div>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Icon</th><th>Name</th><th>Category</th><th>Level</th><th>Actions</th></tr></thead>
+          <tbody id="skills-table"></tbody>
+        </table></div>
+      </div>
+
+      <!-- Certificates -->
+      <div class="section-page" id="page-certificates">
+        <div class="section-header"><h2>Certificates</h2><button class="btn btn-primary" id="add-cert-btn">+ Add Certificate</button></div>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Image</th><th>Title</th><th>Issuer</th><th>Date</th><th>Category</th><th>Actions</th></tr></thead>
+          <tbody id="certs-table"></tbody>
+        </table></div>
+      </div>
+
+      <!-- Education -->
+      <div class="section-page" id="page-education">
+        <div class="section-header"><h2>Education</h2><button class="btn btn-primary" id="add-edu-btn">+ Add Entry</button></div>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Degree</th><th>Institution</th><th>Years</th><th>Grade</th><th>Actions</th></tr></thead>
+          <tbody id="edu-table"></tbody>
+        </table></div>
+      </div>
+
+      <!-- Services -->
+      <div class="section-page" id="page-services">
+        <div class="section-header"><h2>Services</h2><button class="btn btn-primary" id="add-service-btn">+ Add Service</button></div>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Icon</th><th>Title</th><th>Price</th><th>Featured</th><th>Actions</th></tr></thead>
+          <tbody id="services-table"></tbody>
+        </table></div>
+      </div>
+
+      <!-- Gallery -->
+      <div class="section-page" id="page-gallery">
+        <div class="section-header"><h2>Gallery</h2><button class="btn btn-primary" id="add-photo-btn">+ Upload Photo</button></div>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Photo</th><th>Caption</th><th>Category</th><th>Actions</th></tr></thead>
+          <tbody id="gallery-table"></tbody>
+        </table></div>
+      </div>
+
+      <!-- Resume -->
+      <div class="section-page" id="page-resume">
+        <div class="section-header"><h2>Resume / CV</h2></div>
+        <div class="table-wrap" style="padding:32px;text-align:center">
+          <div style="font-size:3rem;margin-bottom:12px">📄</div>
+          <p style="color:var(--muted);margin-bottom:24px">Upload your resume PDF. Visitors can download it from the portfolio.</p>
+          <div id="resume-status" style="margin-bottom:16px;color:var(--muted);font-size:0.9rem"></div>
+          <label for="resume-file" class="btn btn-primary" style="cursor:pointer">📤 Upload Resume PDF</label>
+          <input type="file" id="resume-file" accept="application/pdf" style="display:none" />
+          <div style="margin-top:12px"><a href="/api/resume" target="_blank" class="btn btn-ghost btn-sm" id="resume-dl-link">⬇ Download Current Resume</a></div>
+        </div>
+      </div>
+
+      <!-- Theme Studio -->
+      <div class="section-page" id="page-theme">
+        <div class="section-header">
+          <h2>🎨 Theme Studio</h2>
+          <div style="display:flex;gap:10px">
+            <button class="btn btn-ghost" id="reset-theme-btn">↺ Reset to Default</button>
+            <button class="btn btn-primary" id="save-theme-btn">💾 Save & Apply</button>
+          </div>
+        </div>
+
+        <div class="theme-studio-layout">
+
+          <!-- LEFT: Controls -->
+          <div class="theme-controls">
+
+            <!-- Template Presets -->
+            <div class="theme-section-block">
+              <div class="theme-block-title">Templates</div>
+              <div class="template-grid" id="template-grid"></div>
+            </div>
+
+            <!-- Colors -->
+            <div class="theme-section-block">
+              <div class="theme-block-title">Colors</div>
+              <div class="color-controls">
+                <div class="color-row">
+                  <label>Background</label>
+                  <div class="color-input-wrap">
+                    <input type="color" id="tc-bg" />
+                    <input type="text" id="tc-bg-hex" class="hex-input" maxlength="7" />
+                  </div>
+                </div>
+                <div class="color-row">
+                  <label>Background Soft</label>
+                  <div class="color-input-wrap">
+                    <input type="color" id="tc-bg-soft" />
+                    <input type="text" id="tc-bg-soft-hex" class="hex-input" maxlength="7" />
+                  </div>
+                </div>
+                <div class="color-row">
+                  <label>Primary (buttons, headings)</label>
+                  <div class="color-input-wrap">
+                    <input type="color" id="tc-primary" />
+                    <input type="text" id="tc-primary-hex" class="hex-input" maxlength="7" />
+                  </div>
+                </div>
+                <div class="color-row">
+                  <label>Accent (highlights)</label>
+                  <div class="color-input-wrap">
+                    <input type="color" id="tc-accent" />
+                    <input type="text" id="tc-accent-hex" class="hex-input" maxlength="7" />
+                  </div>
+                </div>
+                <div class="color-row">
+                  <label>Text</label>
+                  <div class="color-input-wrap">
+                    <input type="color" id="tc-text" />
+                    <input type="text" id="tc-text-hex" class="hex-input" maxlength="7" />
+                  </div>
+                </div>
+                <div class="color-row">
+                  <label>Muted Text</label>
+                  <div class="color-input-wrap">
+                    <input type="color" id="tc-muted" />
+                    <input type="text" id="tc-muted-hex" class="hex-input" maxlength="7" />
+                  </div>
+                </div>
+                <div class="color-row">
+                  <label>Border</label>
+                  <div class="color-input-wrap">
+                    <input type="color" id="tc-border" />
+                    <input type="text" id="tc-border-hex" class="hex-input" maxlength="7" />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Fonts -->
+            <div class="theme-section-block">
+              <div class="theme-block-title">Fonts</div>
+              <div class="font-controls">
+                <div class="form-group">
+                  <label>Heading Font</label>
+                  <select id="tc-font-heading"></select>
+                </div>
+                <div class="form-group">
+                  <label>Body Font</label>
+                  <select id="tc-font-body"></select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card Style -->
+            <div class="theme-section-block">
+              <div class="theme-block-title">Card Style</div>
+              <div class="card-style-options" id="card-style-options">
+                <div class="card-style-opt active" data-style="glass">
+                  <div class="cs-preview glass-preview"></div>
+                  <span>Glass</span>
+                </div>
+                <div class="card-style-opt" data-style="flat">
+                  <div class="cs-preview flat-preview"></div>
+                  <span>Flat</span>
+                </div>
+                <div class="card-style-opt" data-style="bordered">
+                  <div class="cs-preview bordered-preview"></div>
+                  <span>Bordered</span>
+                </div>
+              </div>
+
+              <div style="margin-top:16px">
+                <label style="font-size:0.82rem;font-weight:600;display:block;margin-bottom:8px">Card Border Radius: <span id="radius-display">14px</span></label>
+                <input type="range" id="tc-radius" min="0" max="28" value="14" style="width:100%"
+                  oninput="document.getElementById('radius-display').textContent=this.value+'px';sendPreview()" />
+              </div>
+            </div>
+
+          </div><!-- /theme-controls -->
+
+          <!-- RIGHT: Preview -->
+          <div class="theme-preview-panel">
+            <div class="preview-header">
+              <span>Live Preview</span>
+              <div class="preview-badges">
+                <button class="preview-size-btn active" data-size="desktop" title="Desktop">🖥</button>
+                <button class="preview-size-btn" data-size="tablet" title="Tablet">📱</button>
+              </div>
+            </div>
+            <div class="preview-frame-wrap" id="preview-frame-wrap">
+              <iframe id="preview-iframe" src="/" title="Portfolio Preview"></iframe>
+            </div>
+          </div>
+
+        </div><!-- /theme-studio-layout -->
+      </div>
+
+      <!-- Sections Manager -->
+      <div class="section-page" id="page-sections">
+        <div class="section-header">
+          <h2>🗂 Sections Manager</h2>
+          <button class="btn btn-primary" id="save-sections-order-btn">💾 Save Order</button>
+        </div>
+        <p style="color:var(--muted);font-size:0.88rem;margin-bottom:24px">
+          Drag to reorder, toggle visibility with 👁, or remove sections from your portfolio.
+          Core sections (Hero, About, Contact) cannot be deleted.
+        </p>
+        <div class="sections-panel">
+          <div class="panel-title">Active Sections</div>
+          <ul id="sections-sortable" class="sections-sortable"></ul>
+        </div>
+        <div class="sections-panel deleted-panel" id="deleted-sections-panel" style="display:none">
+          <div class="panel-title">Removed Sections — click Restore to bring back</div>
+          <ul id="sections-deleted-list" class="sections-sortable no-drag"></ul>
+        </div>
+      </div>
+
+      <!-- Messages -->
+      <div class="section-page" id="page-messages">
+        <div class="section-header"><h2>Contact Messages</h2></div>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Name</th><th>Email</th><th>Subject</th><th>Date</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody id="messages-table"></tbody>
+        </table></div>
+      </div>
+
+    </div><!-- /page-content -->
+  </div><!-- /main-content -->
+</div><!-- /app -->
+
+<!-- ── Modals ─────────────────────────────────────────────────────────────── -->
+
+<!-- Project Modal -->
+<div class="modal-backdrop" id="project-modal">
+  <div class="modal">
+    <div class="modal-header"><h3 id="project-modal-title">Add Project</h3><button class="modal-close" data-close="project-modal">✕</button></div>
+    <div class="modal-body">
+      <form class="modal-form" id="project-form">
+        <input type="hidden" id="pm-id" />
+        <div class="form-group"><label>Project Title *</label><input type="text" id="pm-title" required placeholder="My Awesome Project" /></div>
+        <div class="form-group"><label>Description</label><textarea id="pm-desc" placeholder="Describe what this project does..."></textarea></div>
+        <div class="form-group">
+          <label>Tech Stack (press Enter to add)</label>
+          <div class="tags-container" id="pm-tags-container">
+            <input type="text" class="tag-input" id="pm-tag-input" placeholder="Python, FastAPI..." />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>GitHub URL</label><input type="url" id="pm-github" placeholder="https://github.com/..." /></div>
+          <div class="form-group"><label>Live Demo URL</label><input type="url" id="pm-live" placeholder="https://..." /></div>
+        </div>
+        <div class="form-group"><label>Demo Video URL (YouTube)</label><input type="url" id="pm-video" placeholder="https://youtube.com/watch?v=..." /></div>
+        <div class="form-row">
+          <div class="form-group"><label>Display Order</label><input type="number" id="pm-order" value="0" /></div>
+          <div class="form-group" style="justify-content:flex-end;flex-direction:row;align-items:center;gap:10px">
+            <input type="checkbox" id="pm-featured" />
+            <label for="pm-featured" style="font-size:0.9rem">Featured project</label>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Project Image</label>
+          <div class="upload-area" id="pm-upload-area">
+            <label for="pm-image" class="upload-label">
+              <span class="upload-icon">🖼️</span>
+              <div class="upload-text"><span>Click to upload</span> or drag & drop</div>
+              <input type="file" id="pm-image" accept="image/*" />
+            </label>
+            <img class="upload-preview" id="pm-image-preview" />
+          </div>
+        </div>
+      </form>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" data-close="project-modal">Cancel</button>
+      <button class="btn btn-primary" id="save-project-btn">Save Project</button>
+    </div>
+  </div>
+</div>
+
+<!-- Skill Modal -->
+<div class="modal-backdrop" id="skill-modal">
+  <div class="modal">
+    <div class="modal-header"><h3 id="skill-modal-title">Add Skill</h3><button class="modal-close" data-close="skill-modal">✕</button></div>
+    <div class="modal-body">
+      <form class="modal-form" id="skill-form">
+        <input type="hidden" id="sm-id" />
+        <div class="form-row">
+          <div class="form-group"><label>Skill Name *</label><input type="text" id="sm-name" required placeholder="Python" /></div>
+          <div class="form-group"><label>Icon (emoji)</label><input type="text" id="sm-icon" placeholder="🐍" /></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Category</label>
+            <select id="sm-category">
+              <option value="Languages">Languages</option>
+              <option value="Frameworks">Frameworks</option>
+              <option value="Tools">Tools</option>
+              <option value="AI & ML">AI & ML</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Proficiency Level: <span id="sm-level-display">80</span>%</label>
+            <input type="range" id="sm-level" min="1" max="100" value="80" oninput="document.getElementById('sm-level-display').textContent=this.value" />
+          </div>
+        </div>
+      </form>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" data-close="skill-modal">Cancel</button>
+      <button class="btn btn-primary" id="save-skill-btn">Save Skill</button>
+    </div>
+  </div>
+</div>
+
+<!-- Certificate Modal -->
+<div class="modal-backdrop" id="cert-modal">
+  <div class="modal">
+    <div class="modal-header"><h3 id="cert-modal-title">Add Certificate</h3><button class="modal-close" data-close="cert-modal">✕</button></div>
+    <div class="modal-body">
+      <form class="modal-form" id="cert-form">
+        <input type="hidden" id="cm-id" />
+        <div class="form-group"><label>Certificate Title *</label><input type="text" id="cm-title" required placeholder="Machine Learning Specialization" /></div>
+        <div class="form-row">
+          <div class="form-group"><label>Issuer</label><input type="text" id="cm-issuer" placeholder="Coursera / DeepLearning.AI" /></div>
+          <div class="form-group"><label>Issue Date</label><input type="text" id="cm-date" placeholder="2023-06" /></div>
+        </div>
+        <div class="form-group"><label>Category</label><input type="text" id="cm-category" placeholder="Machine Learning" /></div>
+        <div class="form-group">
+          <label>Certificate Image</label>
+          <div class="upload-area">
+            <label for="cm-image" class="upload-label">
+              <span class="upload-icon">🏆</span>
+              <div class="upload-text"><span>Click to upload image</span></div>
+              <input type="file" id="cm-image" accept="image/*" />
+            </label>
+            <img class="upload-preview" id="cm-image-preview" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Certificate PDF (optional)</label>
+          <div class="upload-area">
+            <label for="cm-pdf" class="upload-label">
+              <span class="upload-icon">📄</span>
+              <div class="upload-text"><span>Click to upload PDF</span></div>
+              <input type="file" id="cm-pdf" accept="application/pdf" />
+            </label>
+          </div>
+        </div>
+      </form>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" data-close="cert-modal">Cancel</button>
+      <button class="btn btn-primary" id="save-cert-btn">Save Certificate</button>
+    </div>
+  </div>
+</div>
+
+<!-- Education Modal -->
+<div class="modal-backdrop" id="edu-modal">
+  <div class="modal">
+    <div class="modal-header"><h3 id="edu-modal-title">Add Education</h3><button class="modal-close" data-close="edu-modal">✕</button></div>
+    <div class="modal-body">
+      <form class="modal-form" id="edu-form">
+        <input type="hidden" id="em-id" />
+        <div class="form-group"><label>Degree / Qualification *</label><input type="text" id="em-degree" required placeholder="B.E. in Computer Engineering" /></div>
+        <div class="form-group"><label>Institution</label><input type="text" id="em-institution" placeholder="Mumbai University" /></div>
+        <div class="form-row">
+          <div class="form-group"><label>Year Start</label><input type="number" id="em-year-start" placeholder="2020" /></div>
+          <div class="form-group"><label>Year End</label><input type="number" id="em-year-end" placeholder="2024" /></div>
+        </div>
+        <div class="form-group"><label>Grade / CGPA</label><input type="text" id="em-grade" placeholder="8.5 CGPA" /></div>
+        <div class="form-group"><label>Description</label><textarea id="em-desc" placeholder="Brief description..."></textarea></div>
+        <div class="form-group">
+          <label>Marksheet PDF (optional)</label>
+          <div class="upload-area">
+            <label for="em-marksheet" class="upload-label">
+              <span class="upload-icon">📄</span>
+              <div class="upload-text"><span>Click to upload PDF</span></div>
+              <input type="file" id="em-marksheet" accept="application/pdf,image/*" />
+            </label>
+          </div>
+        </div>
+      </form>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" data-close="edu-modal">Cancel</button>
+      <button class="btn btn-primary" id="save-edu-btn">Save Education</button>
+    </div>
+  </div>
+</div>
+
+<!-- Service Modal -->
+<div class="modal-backdrop" id="service-modal">
+  <div class="modal">
+    <div class="modal-header"><h3 id="service-modal-title">Add Service</h3><button class="modal-close" data-close="service-modal">✕</button></div>
+    <div class="modal-body">
+      <form class="modal-form" id="service-form">
+        <input type="hidden" id="svm-id" />
+        <div class="form-row">
+          <div class="form-group"><label>Service Title *</label><input type="text" id="svm-title" required placeholder="ML Model Development" /></div>
+          <div class="form-group"><label>Icon (emoji)</label><input type="text" id="svm-icon" placeholder="🤖" /></div>
+        </div>
+        <div class="form-group"><label>Description</label><textarea id="svm-desc" placeholder="What does this service include?"></textarea></div>
+        <div class="form-row">
+          <div class="form-group"><label>Price Label</label><input type="text" id="svm-price" placeholder="Starting at ₹15,000" /></div>
+          <div class="form-group" style="flex-direction:row;align-items:center;gap:10px;justify-content:flex-end">
+            <input type="checkbox" id="svm-featured" />
+            <label for="svm-featured">Mark as Featured</label>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Features List</label>
+          <div class="features-list" id="svm-features-list"></div>
+          <button type="button" class="btn btn-ghost btn-sm add-feature-btn" id="add-svm-feature">+ Add Feature</button>
+        </div>
+      </form>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" data-close="service-modal">Cancel</button>
+      <button class="btn btn-primary" id="save-service-btn">Save Service</button>
+    </div>
+  </div>
+</div>
+
+<!-- Photo Modal -->
+<div class="modal-backdrop" id="photo-modal">
+  <div class="modal">
+    <div class="modal-header"><h3>Upload Photo</h3><button class="modal-close" data-close="photo-modal">✕</button></div>
+    <div class="modal-body">
+      <form class="modal-form" id="photo-form">
+        <div class="form-group">
+          <label>Photo *</label>
+          <div class="upload-area">
+            <label for="ph-file" class="upload-label">
+              <span class="upload-icon">📷</span>
+              <div class="upload-text"><span>Click to upload photo</span></div>
+              <input type="file" id="ph-file" accept="image/*" required />
+            </label>
+            <img class="upload-preview" id="ph-preview" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Caption</label><input type="text" id="ph-caption" placeholder="A great moment..." /></div>
+          <div class="form-group"><label>Category</label><input type="text" id="ph-category" placeholder="Events, Work, etc." /></div>
+        </div>
+      </form>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" data-close="photo-modal">Cancel</button>
+      <button class="btn btn-primary" id="save-photo-btn">Upload Photo</button>
+    </div>
+  </div>
+</div>
+
+<!-- Message View Modal -->
+<div class="modal-backdrop" id="msg-modal">
+  <div class="modal">
+    <div class="modal-header"><h3>Message Detail</h3><button class="modal-close" data-close="msg-modal">✕</button></div>
+    <div class="modal-body">
+      <div style="display:grid;gap:12px">
+        <div><strong>From:</strong> <span id="msg-from"></span></div>
+        <div><strong>Email:</strong> <a id="msg-email-link" href="#"></a></div>
+        <div><strong>Subject:</strong> <span id="msg-subject"></span></div>
+        <div><strong>Date:</strong> <span id="msg-date"></span></div>
+        <div><strong>Message:</strong><div class="message-body-preview" id="msg-body"></div></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" data-close="msg-modal">Close</button>
+      <a id="msg-reply-link" class="btn btn-primary" href="#">Reply via Email</a>
+    </div>
+  </div>
+</div>
+
+<!-- Toast container -->
+<div id="toast-container"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.2/Sortable.min.js"></script>
+<script src="/js/admin.js"></script>
+</body>
+</html>

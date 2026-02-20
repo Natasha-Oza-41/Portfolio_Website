@@ -1,0 +1,48 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Virtual environments (venv is outside this folder, but just in case)
+venv/
+.venv/
+env/
+
+# Database (contains your personal data — keep local)
+*.db
+*.sqlite
+*.sqlite3
+
+# Uploads (your actual files — do NOT commit)
+uploads/
+
+# Logs
+logs/
+*.log
+
+# Environment variables (NEVER commit — contains passwords)
+.env
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Vector store (if any)
+vector_store/
+
+# Temp / cache
+*.tmp
+*.cache

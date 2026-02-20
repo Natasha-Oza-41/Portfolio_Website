@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Natasha Oza — Agentic AI / ML Developer</title>
+  <meta name="description" content="Portfolio of Natasha Shyamsundar Oza, Agentic AI / ML Developer — LLM Engineer, RAG Systems Builder." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <!-- Theme variables injected by JS before render -->
+  <style id="theme-vars"></style>
+</head>
+<body>
+
+<!-- Scroll progress bar -->
+<div id="scroll-progress"></div>
+
+<!-- Back to top -->
+<button id="back-to-top" title="Back to top">↑</button>
+
+<!-- ── Navbar ─────────────────────────────────────────────────────────────── -->
+<nav id="navbar">
+  <div class="container nav-inner">
+    <a href="#hero" class="nav-logo" id="nav-logo">N.O.</a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#certificates">Certs</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-right">
+      <button id="theme-toggle" title="Toggle dark mode">🌙</button>
+      <a href="#contact" class="btn btn-primary nav-hire">Hire Me</a>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- ── Hero ──────────────────────────────────────────────────────────────── -->
+<section id="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-shapes">
+    <div class="shape shape-1"></div>
+    <div class="shape shape-2"></div>
+    <div class="shape shape-3"></div>
+  </div>
+  <div class="container">
+    <div class="hero-content">
+      <p class="hero-greeting">Hello, I'm</p>
+      <h1 class="hero-name" id="hero-name">
+        <span>Natasha</span> Shyamsundar Oza
+      </h1>
+      <div class="hero-role">
+        <span class="typewriter" id="typewriter"></span><span class="cursor"></span>
+      </div>
+      <p class="hero-tagline" id="hero-tagline">Building Intelligent Systems That Think, Decide, and Act.</p>
+      <div class="hero-ctas">
+        <a href="#projects" class="btn btn-primary">View My Work</a>
+        <a href="#contact" class="btn btn-accent">Hire Me</a>
+        <a href="/api/resume" class="btn btn-outline" id="resume-btn" target="_blank">⬇ Download CV</a>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- ── About ─────────────────────────────────────────────────────────────── -->
+<section id="about" class="section">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-photo-wrap reveal-left">
+        <div id="about-photo-container">
+          <div class="about-photo-placeholder">👩‍💻</div>
+        </div>
+        <div class="about-badge">
+          <strong id="exp-num">✦</strong>
+          <span>Status</span>
+        </div>
+      </div>
+      <div class="about-text reveal-right">
+        <span class="tag">About Me</span>
+        <h2 id="about-name">Natasha Shyamsundar Oza</h2>
+        <p id="about-bio">Loading...</p>
+        <div class="about-stats">
+          <div class="stat">
+            <span class="stat-num" id="stat-projects">0</span>
+            <div class="stat-label">Projects Completed</div>
+          </div>
+          <div class="stat">
+            <span class="stat-num" id="stat-clients">0</span>
+            <div class="stat-label">Clients Served</div>
+          </div>
+          <div class="stat">
+            <span class="stat-num" id="stat-exp">—</span>
+            <div class="stat-label">Experience</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:14px;flex-wrap:wrap;">
+          <a href="#contact" class="btn btn-primary">Get in Touch</a>
+          <a href="/api/resume" class="btn btn-outline" target="_blank">Download Resume</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Skills ─────────────────────────────────────────────────────────────── -->
+<section id="skills" class="section" style="background:var(--bg)">
+  <div class="container">
+    <span class="tag" style="display:block;text-align:center">What I Know</span>
+    <h2 class="section-title">My Skills</h2>
+    <p class="section-subtitle">Technologies and tools I work with</p>
+    <div class="skills-tabs" id="skills-tabs"></div>
+    <div class="skills-grid" id="skills-grid"></div>
+  </div>
+</section>
+
+<!-- ── Projects ───────────────────────────────────────────────────────────── -->
+<section id="projects" class="section">
+  <div class="container">
+    <span class="tag" style="display:block;text-align:center">What I've Built</span>
+    <h2 class="section-title">My Projects</h2>
+    <p class="section-subtitle">Systems I've designed, built, and deployed</p>
+    <div class="projects-filter" id="projects-filter">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="featured">Featured</button>
+    </div>
+    <div class="projects-grid" id="projects-grid"></div>
+  </div>
+</section>
+
+<!-- ── Certificates ────────────────────────────────────────────────────────── -->
+<section id="certificates" class="section" style="background:var(--bg)">
+  <div class="container">
+    <span class="tag" style="display:block;text-align:center">Credentials</span>
+    <h2 class="section-title">Certifications</h2>
+    <p class="section-subtitle">My approach to credentialing</p>
+    <div class="certs-grid" id="certs-grid"></div>
+  </div>
+</section>
+
+<!-- ── Education ──────────────────────────────────────────────────────────── -->
+<section id="education" class="section">
+  <div class="container">
+    <span class="tag" style="display:block;text-align:center">My Journey</span>
+    <h2 class="section-title">Education</h2>
+    <p class="section-subtitle">Academic background and qualifications</p>
+    <div class="timeline" id="education-timeline"></div>
+  </div>
+</section>
+
+<!-- ── Services ───────────────────────────────────────────────────────────── -->
+<section id="services" class="section" style="background:var(--bg)">
+  <div class="container">
+    <span class="tag" style="display:block;text-align:center">Freelancing</span>
+    <h2 class="section-title">Services I Offer</h2>
+    <p class="section-subtitle">Looking for Agentic AI expertise? Let's build something that actually thinks.</p>
+    <div class="services-grid" id="services-grid"></div>
+  </div>
+</section>
+
+<!-- ── Gallery ────────────────────────────────────────────────────────────── -->
+<section id="gallery" class="section">
+  <div class="container">
+    <span class="tag" style="display:block;text-align:center">Moments</span>
+    <h2 class="section-title">Gallery</h2>
+    <p class="section-subtitle">Photos and snapshots from my journey</p>
+    <div class="gallery-grid" id="gallery-grid">
+      <div class="gallery-placeholder">📷</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Contact ────────────────────────────────────────────────────────────── -->
+<section id="contact" class="section" style="background:var(--bg-soft)">
+  <div class="container">
+    <span class="tag" style="display:block;text-align:center">Let's Talk</span>
+    <h2 class="section-title">Get In Touch</h2>
+    <p class="section-subtitle">Have a project in mind? I'd love to hear about it.</p>
+    <div class="contact-grid">
+      <div class="contact-info reveal-left">
+        <h3>Contact Information</h3>
+        <p>Feel free to reach out for collaborations, freelance projects, or just to connect.</p>
+        <div class="contact-item">
+          <div class="contact-icon">📧</div>
+          <div>
+            <div class="contact-label">Email</div>
+            <div class="contact-value" id="contact-email">—</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📱</div>
+          <div>
+            <div class="contact-label">Phone</div>
+            <div class="contact-value" id="contact-phone">—</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div>
+            <div class="contact-label">Location</div>
+            <div class="contact-value" id="contact-location">—</div>
+          </div>
+        </div>
+        <div class="contact-socials" id="contact-socials"></div>
+      </div>
+      <div class="reveal-right">
+        <form class="contact-form" id="contact-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="c-name">Your Name</label>
+              <input type="text" id="c-name" placeholder="Jane Smith" required />
+            </div>
+            <div class="form-group">
+              <label for="c-email">Email Address</label>
+              <input type="email" id="c-email" placeholder="you@example.com" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="c-subject">Subject</label>
+            <input type="text" id="c-subject" placeholder="Project discussion" />
+          </div>
+          <div class="form-group">
+            <label for="c-message">Message</label>
+            <textarea id="c-message" placeholder="Tell me about your project..." required></textarea>
+          </div>
+          <div id="form-status"></div>
+          <button type="submit" class="btn btn-primary">Send Message →</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Footer ─────────────────────────────────────────────────────────────── -->
+<footer>
+  <div class="container footer-inner">
+    <div class="footer-logo" id="footer-logo">N.O.</div>
+    <div class="footer-copy" id="footer-copy">© 2025 Natasha Oza. All rights reserved.</div>
+    <div class="footer-links">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#services">Services</a>
+      <a href="#contact">Contact</a>
+      <a href="/admin.html">Admin</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ── Lightbox ───────────────────────────────────────────────────────────── -->
+<div id="lightbox">
+  <button class="lightbox-close" id="lightbox-close">✕</button>
+  <button class="lightbox-nav" id="lightbox-prev">‹</button>
+  <img id="lightbox-img" src="" alt="" />
+  <div id="lightbox-caption"></div>
+  <button class="lightbox-nav" id="lightbox-next">›</button>
+</div>
+
+<!-- ── Video Modal ────────────────────────────────────────────────────────── -->
+<div id="video-modal">
+  <button class="modal-close-btn" id="video-modal-close">✕</button>
+  <iframe id="video-iframe" src="" allowfullscreen></iframe>
+</div>
+
+<script>
+  // Apply saved theme before any rendering to avoid flash
+  (async () => {
+    try {
+      const t = await fetch('/api/theme').then(r => r.json());
+      applyThemeVars(t);
+    } catch(e) {}
+  })();
+  function applyThemeVars(t) {
+    const fonts = [];
+    const hf = t.font_heading || 'Inter';
+    const bf = t.font_body    || 'Inter';
+    if (hf !== 'Inter') fonts.push(hf);
+    if (bf !== 'Inter' && bf !== hf) fonts.push(bf);
+    if (fonts.length) {
+      const l = document.createElement('link');
+      l.rel  = 'stylesheet';
+      l.href = `https://fonts.googleapis.com/css2?${fonts.map(f=>`family=${f.replace(/ /g,'+')}:wght@400;500;600;700;800;900`).join('&')}&display=swap`;
+      document.head.appendChild(l);
+    }
+    const cardBg = t.card_style === 'flat'
+      ? t.color_bg
+      : t.card_style === 'bordered'
+      ? t.color_bg
+      : `rgba(255,252,247,0.9)`;
+    const r = t.card_radius || '14px';
+    document.getElementById('theme-vars').textContent = `
+      :root {
+        --bg:        ${t.color_bg        || '#faf7f2'};
+        --bg-soft:   ${t.color_bg_soft   || '#f0e8da'};
+        --bg-card:   ${cardBg};
+        --primary:   ${t.color_primary   || '#7c5c3a'};
+        --primary-d: color-mix(in srgb, ${t.color_primary || '#7c5c3a'} 75%, black);
+        --accent:    ${t.color_accent    || '#b5845a'};
+        --accent-d:  color-mix(in srgb, ${t.color_accent  || '#b5845a'} 75%, black);
+        --text:      ${t.color_text      || '#2d1f14'};
+        --muted:     ${t.color_muted     || '#8b7265'};
+        --border:    ${t.color_border    || '#ddd0c2'};
+        --radius:    ${r};
+        --font-heading: '${hf}', sans-serif;
+        --font-body:    '${bf}', sans-serif;
+      }
+      body { font-family: var(--font-body); }
+      h1,h2,h3,h4,h5,h6,.hero-name,.section-title,.project-title,.service-title,.timeline-degree {
+        font-family: var(--font-heading);
+      }
+      .card { border-radius: var(--radius); ${t.card_style === 'flat' ? 'backdrop-filter:none;' : ''} }
+    `;
+  }
+  // Listen for live preview messages from admin
+  window.addEventListener('message', e => {
+    if (e.data?.type === 'theme-preview') applyThemeVars(e.data.theme);
+  });
+</script>
+<script src="/js/app.js"></script>
+</body>
+</html>
