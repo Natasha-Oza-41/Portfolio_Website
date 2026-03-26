@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Portfolio Website — Full-Stack Interview Prep</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap');
+
+  :root {
+    --primary: #2563eb;
+    --primary-light: #dbeafe;
+    --accent: #0891b2;
+    --accent-light: #e0f2fe;
+    --success: #059669;
+    --warning: #d97706;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --bg: #ffffff;
+    --bg-soft: #f8fafc;
+    --radius: 12px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Inter', sans-serif; color: var(--text); background: var(--bg); font-size: 13px; line-height: 1.6; }
+
+  @media print {
+    body { font-size: 11px; }
+    .no-print { display: none; }
+    .page-break { page-break-before: always; }
+    .card { box-shadow: none !important; border: 1px solid #ddd !important; }
+    a { color: inherit; text-decoration: none; }
+  }
+
+  /* ── COVER ── */
+  .cover {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 50%, #1e40af 100%);
+    color: white; min-height: 100vh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    padding: 60px 40px; text-align: center; position: relative; overflow: hidden;
+  }
+  .cover::before {
+    content: ''; position: absolute;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(37,99,235,0.3) 0%, transparent 70%);
+    top: -150px; right: -150px; border-radius: 50%;
+  }
+  .cover::after {
+    content: ''; position: absolute;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(8,145,178,0.2) 0%, transparent 70%);
+    bottom: -100px; left: -100px; border-radius: 50%;
+  }
+  .cover-badge {
+    background: rgba(37,99,235,0.35); border: 1px solid rgba(37,99,235,0.6);
+    color: #93c5fd; padding: 6px 18px; border-radius: 50px;
+    font-size: 12px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase;
+    margin-bottom: 24px; display: inline-block; position: relative; z-index: 1;
+  }
+  .cover h1 { font-size: 52px; font-weight: 800; line-height: 1.1; margin-bottom: 12px; position: relative; z-index: 1; }
+  .cover h1 span { color: #60a5fa; }
+  .cover-sub { font-size: 18px; color: #94a3b8; margin-bottom: 40px; position: relative; z-index: 1; }
+  .cover-meta { display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; position: relative; z-index: 1; }
+  .cover-meta-item { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); border-radius: 10px; padding: 14px 22px; text-align: left; }
+  .cover-meta-item .label { font-size: 10px; color: #94a3b8; text-transform: uppercase; letter-spacing: 1px; }
+  .cover-meta-item .value { font-size: 13px; font-weight: 600; color: white; margin-top: 4px; }
+  .cover-toc { position: relative; z-index: 1; margin-top: 50px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 14px; padding: 28px 36px; width: 100%; max-width: 700px; }
+  .cover-toc h3 { color: #60a5fa; font-size: 11px; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 18px; }
+  .toc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; text-align: left; }
+  .toc-item { display: flex; align-items: center; gap: 10px; color: #cbd5e1; font-size: 12px; }
+  .toc-num { background: rgba(37,99,235,0.4); color: #93c5fd; width: 22px; height: 22px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 700; flex-shrink: 0; }
+
+  /* ── LAYOUT ── */
+  .content { max-width: 900px; margin: 0 auto; padding: 40px 30px; }
+
+  .section-header { display: flex; align-items: center; gap: 14px; margin-bottom: 28px; padding-bottom: 14px; border-bottom: 2px solid var(--primary-light); }
+  .section-num { background: var(--primary); color: white; width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 16px; flex-shrink: 0; }
+  .section-title { font-size: 22px; font-weight: 800; color: var(--text); }
+  .section-subtitle { font-size: 13px; color: var(--muted); margin-top: 2px; }
+  .section-block { margin-bottom: 50px; }
+
+  .card { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 22px; margin-bottom: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+  .card-blue   { border-left: 4px solid var(--primary); }
+  .card-cyan   { border-left: 4px solid var(--accent); }
+  .card-green  { border-left: 4px solid var(--success); }
+  .card-orange { border-left: 4px solid var(--warning); }
+
+  .callout { border-radius: 10px; padding: 16px 20px; margin-bottom: 16px; display: flex; gap: 12px; align-items: flex-start; }
+  .callout-blue  { background: var(--primary-light); border: 1px solid #93c5fd; }
+  .callout-cyan  { background: var(--accent-light);  border: 1px solid #67e8f9; }
+  .callout-icon  { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+  .callout-body  { font-size: 13px; }
+  .callout-body strong { display: block; margin-bottom: 4px; font-size: 14px; }
+
+  /* ── FLOW ── */
+  .flow-container { background: #0f172a; border-radius: 14px; padding: 32px; margin-bottom: 24px; overflow-x: auto; }
+  .flow-title { color: #60a5fa; font-size: 11px; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 24px; font-family: 'Fira Code', monospace; }
+  .flow-row { display: flex; align-items: center; gap: 0; margin-bottom: 8px; flex-wrap: wrap; }
+  .flow-box { background: rgba(37,99,235,0.2); border: 1px solid rgba(37,99,235,0.5); color: #e2e8f0; padding: 10px 16px; border-radius: 8px; font-family: 'Fira Code', monospace; font-size: 11px; white-space: nowrap; text-align: center; min-width: 120px; }
+  .flow-box small { display: block; color: #64748b; font-size: 9px; margin-top: 3px; }
+  .flow-box.green  { background: rgba(5,150,105,0.2);  border-color: rgba(5,150,105,0.5);  color: #6ee7b7; }
+  .flow-box.cyan   { background: rgba(8,145,178,0.2);  border-color: rgba(8,145,178,0.5);  color: #67e8f9; }
+  .flow-box.yellow { background: rgba(217,119,6,0.2);  border-color: rgba(217,119,6,0.5);  color: #fde68a; }
+  .flow-box.red    { background: rgba(220,38,38,0.2);  border-color: rgba(220,38,38,0.5);  color: #fca5a5; }
+  .flow-box.dark   { background: rgba(255,255,255,0.04); border-color: rgba(255,255,255,0.1); color: #64748b; font-size: 10px; }
+  .flow-arrow { color: #4b5563; font-size: 18px; padding: 0 6px; flex-shrink: 0; }
+  .flow-arrow.down { display: block; text-align: center; font-size: 16px; color: #4b5563; margin: 4px 0; }
+  .flow-section-label { color: #475569; font-size: 10px; font-family: 'Fira Code', monospace; margin-bottom: 10px; padding-left: 4px; }
+  .flow-branch { display: flex; gap: 24px; margin: 8px 0 8px 20px; padding-left: 16px; border-left: 2px solid rgba(37,99,235,0.3); }
+  .flow-col { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .flow-label { color: #64748b; font-size: 10px; font-family: 'Fira Code', monospace; margin: 0 4px; align-self: center; }
+
+  /* ── TABLE ── */
+  table { width: 100%; border-collapse: collapse; margin-bottom: 20px; font-size: 12px; }
+  th { background: var(--primary); color: white; padding: 10px 14px; text-align: left; font-weight: 600; }
+  th:first-child { border-radius: 8px 0 0 0; } th:last-child { border-radius: 0 8px 0 0; }
+  td { padding: 10px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  tr:nth-child(even) td { background: var(--bg-soft); }
+  tr:last-child td { border-bottom: none; }
+  .table-wrap { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; margin-bottom: 20px; }
+
+  /* ── Q&A ── */
+  .qa-item { background: var(--bg-soft); border: 1px solid var(--border); border-radius: 10px; margin-bottom: 14px; overflow: hidden; }
+  .qa-q { background: linear-gradient(135deg, #1d4ed8 0%, #0369a1 100%); color: white; padding: 12px 18px; font-weight: 700; font-size: 13px; display: flex; gap: 10px; align-items: flex-start; }
+  .qa-q-num { background: rgba(255,255,255,0.2); width: 22px; height: 22px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; flex-shrink: 0; }
+  .qa-a { padding: 14px 18px; font-size: 12.5px; color: var(--text); line-height: 1.7; }
+  .qa-a code { background: #f1f5f9; border: 1px solid var(--border); padding: 1px 6px; border-radius: 4px; font-family: 'Fira Code', monospace; font-size: 11px; }
+
+  /* ── SCRIPT ── */
+  .script-block { border-radius: 12px; overflow: hidden; margin-bottom: 16px; border: 1px solid var(--border); }
+  .script-header { background: linear-gradient(135deg, #1d4ed8 0%, #0369a1 100%); color: white; padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; }
+  .script-time { background: rgba(255,255,255,0.2); padding: 3px 12px; border-radius: 20px; font-size: 11px; font-weight: 700; font-family: 'Fira Code', monospace; }
+  .script-topic { font-weight: 700; font-size: 14px; }
+  .script-body { background: #fff; padding: 18px 20px; font-size: 13px; line-height: 1.8; color: var(--text); border-left: 4px solid var(--primary); }
+  .script-tip { background: var(--primary-light); padding: 10px 16px; font-size: 11px; color: #1e40af; border-top: 1px solid #bfdbfe; }
+  .script-tip strong { font-weight: 700; }
+
+  /* ── CONCEPT ── */
+  .concept { background: #fff; border: 1px solid var(--border); border-radius: 10px; margin-bottom: 16px; overflow: hidden; }
+  .concept-header { background: var(--bg-soft); padding: 12px 18px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 10px; }
+  .concept-tag { background: var(--primary); color: white; padding: 2px 10px; border-radius: 20px; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
+  .concept-tag.intermediate { background: #0891b2; }
+  .concept-tag.advanced { background: #7c3aed; }
+  .concept-name { font-weight: 700; font-size: 14px; }
+  .concept-body { padding: 16px 18px; }
+  .concept-body p { margin-bottom: 10px; font-size: 12.5px; }
+  .concept-body .example { background: #0f172a; color: #e2e8f0; font-family: 'Fira Code', monospace; font-size: 11px; padding: 14px 16px; border-radius: 8px; margin-top: 10px; line-height: 1.6; overflow-x: auto; }
+  .concept-body .example .comment { color: #64748b; }
+  .concept-body .example .key { color: #60a5fa; }
+  .concept-body .example .val { color: #6ee7b7; }
+  .concept-body .example .str { color: #fbbf24; }
+
+  /* ── STAT ── */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+  .stat-card { background: linear-gradient(135deg, #1d4ed8 0%, #0369a1 100%); color: white; padding: 20px; border-radius: 12px; text-align: center; }
+  .stat-card.green { background: linear-gradient(135deg, #059669 0%, #0d9488 100%); }
+  .stat-card.cyan  { background: linear-gradient(135deg, #0891b2 0%, #0e7490 100%); }
+  .stat-num { font-size: 28px; font-weight: 800; }
+  .stat-label { font-size: 11px; opacity: 0.85; margin-top: 4px; }
+
+  ul { padding-left: 20px; } ul li { margin-bottom: 6px; font-size: 12.5px; }
+  p { font-size: 12.5px; margin-bottom: 10px; }
+  strong { font-weight: 700; }
+  code { background: #f1f5f9; border: 1px solid var(--border); padding: 1px 6px; border-radius: 4px; font-family: 'Fira Code', monospace; font-size: 11px; }
+  h3 { font-size: 16px; font-weight: 700; margin-bottom: 12px; }
+  h4 { font-size: 14px; font-weight: 700; margin-bottom: 8px; }
+</style>
+</head>
+<body>
+
+<!-- ══ COVER ══════════════════════════════════════════ -->
+<div class="cover">
+  <div class="cover-badge">Full-Stack Engineer — Interview Prep 2026</div>
+  <h1><span>Portfolio</span> Website</h1>
+  <p class="cover-sub">Full-Stack FastAPI + SQLite + Admin Dashboard — Complete Interview Preparation Guide</p>
+  <div class="cover-meta">
+    <div class="cover-meta-item"><div class="label">Developer</div><div class="value">Natasha Shyamsundar Oza</div></div>
+    <div class="cover-meta-item"><div class="label">Role Target</div><div class="value">Full-Stack / Backend Engineer</div></div>
+    <div class="cover-meta-item"><div class="label">Stack</div><div class="value">FastAPI · SQLAlchemy · SQLite · JWT · Vanilla JS</div></div>
+    <div class="cover-meta-item"><div class="label">Pattern</div><div class="value">REST API + SPA + Admin CMS</div></div>
+  </div>
+  <div class="cover-toc">
+    <h3>Contents</h3>
+    <div class="toc-grid">
+      <div class="toc-item"><div class="toc-num">1</div>Executive Summary</div>
+      <div class="toc-item"><div class="toc-num">2</div>System Architecture Flow</div>
+      <div class="toc-item"><div class="toc-num">3</div>Auth &amp; Database Deep Dive</div>
+      <div class="toc-item"><div class="toc-num">4</div>10-Min Interview Script</div>
+      <div class="toc-item"><div class="toc-num">5</div>Core to Intermediate Concepts</div>
+      <div class="toc-item"><div class="toc-num">6</div>Technical Q&amp;A Bank (30 questions)</div>
+      <div class="toc-item"><div class="toc-num">7</div>Architecture Design Questions</div>
+      <div class="toc-item"><div class="toc-num">8</div>"Why Not X?" Questions</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SECTION 1: EXECUTIVE SUMMARY ══════════════════ -->
+<div class="content">
+  <div class="section-block">
+    <div class="section-header">
+      <div class="section-num">1</div>
+      <div>
+        <div class="section-title">Executive Summary</div>
+        <div class="section-subtitle">What it is, why it matters, key technical strengths</div>
+      </div>
+    </div>
+
+    <div class="grid-3">
+      <div class="stat-card"><div class="stat-num">10</div><div class="stat-label">Database Models<br>SQLite + SQLAlchemy</div></div>
+      <div class="stat-card green"><div class="stat-num">1</div><div class="stat-label">API Call for<br>All Public Data</div></div>
+      <div class="stat-card cyan"><div class="stat-num">0</div><div class="stat-label">Code Changes Needed<br>to Update Content</div></div>
+    </div>
+
+    <div class="callout callout-blue">
+      <div class="callout-icon">🏗️</div>
+      <div class="callout-body">
+        <strong>One-Line Pitch</strong>
+        A production-grade, self-managed portfolio platform where every section is editable through a JWT-protected admin dashboard — no code changes, no redeployment, full control over content, theme, and layout.
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card card-blue">
+        <h4>Problem It Solves</h4>
+        <ul>
+          <li>Static portfolios require code edits for every content update</li>
+          <li>CMS platforms (WordPress) are overkill and insecure</li>
+          <li>No-code tools don't reflect real engineering skill</li>
+          <li>Admin dashboard = full control without touching code</li>
+        </ul>
+      </div>
+      <div class="card card-green">
+        <h4>What Makes It Technically Strong</h4>
+        <ul>
+          <li><strong>Async throughout</strong> — FastAPI + aiosqlite + aiofiles</li>
+          <li><strong>Pydantic v2</strong> — strict schema validation on all I/O</li>
+          <li><strong>JWT stateless auth</strong> — bcrypt hashing, HS256 signing</li>
+          <li><strong>Single-call public API</strong> — all data in one /api/data request</li>
+          <li><strong>Dynamic theme engine</strong> — CSS variables from DB, live preview</li>
+          <li><strong>Vanilla JS SPA</strong> — zero framework, zero build toolchain</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <tr><th>Requirement</th><th>Static HTML</th><th>WordPress</th><th>This System ✓</th></tr>
+        <tr><td>Update content without code</td><td>❌</td><td>✅</td><td>✅ Admin dashboard</td></tr>
+        <tr><td>Resume download endpoint</td><td>❌</td><td>Plugins</td><td>✅ /api/resume</td></tr>
+        <tr><td>Receive contact messages in DB</td><td>❌</td><td>Plugins</td><td>✅ Built-in</td></tr>
+        <tr><td>Customize colors + fonts</td><td>Manual</td><td>Themes</td><td>✅ Theme engine</td></tr>
+        <tr><td>Shows engineering skill</td><td>Limited</td><td>❌</td><td>✅ Fully custom</td></tr>
+        <tr><td>Secure admin access</td><td>❌</td><td>Session cookies</td><td>✅ JWT + bcrypt</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- ══ SECTION 2: ARCHITECTURE FLOW ══════════════════ -->
+  <div class="section-block page-break">
+    <div class="section-header">
+      <div class="section-num">2</div>
+      <div>
+        <div class="section-title">System Architecture Flow</div>
+        <div class="section-subtitle">Complete request lifecycle — public visitor and admin paths</div>
+      </div>
+    </div>
+
+    <div class="flow-container">
+      <div class="flow-title">// PORTFOLIO — PUBLIC VISITOR FLOW</div>
+
+      <div class="flow-section-label">── INITIAL PAGE LOAD ────────────────────────────</div>
+      <div class="flow-row">
+        <div class="flow-box cyan">Browser<small>index.html</small></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-box yellow">GET /api/theme<small>inline &lt;script&gt; in &lt;head&gt;</small></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-box">Inject CSS vars<small>prevents color flash</small></div>
+      </div>
+      <div class="flow-arrow down">↓</div>
+
+      <div class="flow-section-label">── SINGLE DATA FETCH ────────────────────────────</div>
+      <div class="flow-row">
+        <div class="flow-box cyan">GET /api/data<small>app.js fetch()</small></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-box">FastAPI Router<small>public.py</small></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-box yellow">AsyncSession<small>aiosqlite</small></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-box">8 parallel DB queries<small>Portfolio+Projects+Skills+...</small></div>
+      </div>
+      <div class="flow-arrow down">↓</div>
+      <div class="flow-row">
+        <div class="flow-box">Pydantic v2<small>model_validate(orm_obj)</small></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-box green">PublicData JSON<small>single response payload</small></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-box cyan">app.js renders<small>all sections at once</small></div>
+      </div>
+      <div class="flow-arrow down">↓</div>
+      <div class="flow-section-label">── SECTION CONFIG APPLIED ───────────────────────</div>
+      <div class="flow-row">
+        <div class="flow-box">applySectionConfig()<small>reads order + visible flags</small></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-box">Reorder DOM &lt;section&gt;<small>appendChild() per order</small></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-box green">Rebuild nav links<small>match new section order</small></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-box">Re-init IntersectionObserver<small>150ms delay</small></div>
+      </div>
+    </div>
+
+    <div class="flow-container">
+      <div class="flow-title">// PORTFOLIO — ADMIN FLOW</div>
+
+      <div class="flow-section-label">── LOGIN ────────────────────────────────────────</div>
+      <div class="flow-row">
+        <div class="flow-box cyan">POST /api/admin/login<small>{ username, password }</small></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-box">Verify username<small>settings.ADMIN_USERNAME</small></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-box yellow">bcrypt verify<small>password hash check</small></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-box green">JWT token<small>HS256 signed</small></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-box cyan">localStorage<small>admin.js stores token</small></div>
+      </div>
+      <div class="flow-arrow down">↓</div>
+
+      <div class="flow-section-label">── PROTECTED CRUD ───────────────────────────────</div>
+      <div class="flow-row">
+        <div class="flow-box cyan">Any Admin Request<small>Authorization: Bearer &lt;token&gt;</small></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-box yellow">get_current_admin()<small>Depends() — decodes JWT</small></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-box">DB Operation<small>AsyncSession CRUD</small></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-box green">Pydantic Response<small>validated output</small></div>
+      </div>
+      <div class="flow-arrow down">↓</div>
+
+      <div class="flow-section-label">── FILE UPLOAD ──────────────────────────────────</div>
+      <div class="flow-row">
+        <div class="flow-box cyan">multipart/form-data<small>python-multipart</small></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-box yellow">Pillow validate<small>Image.open() — is valid image?</small></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-box">aiofiles write<small>uploads/{category}/filename</small></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-box green">Path saved to DB<small>not binary content</small></div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h4>Database — 10 Tables</h4>
+        <div style="background:#0f172a;border-radius:8px;padding:14px;font-family:'Fira Code',monospace;font-size:10.5px;color:#e2e8f0;line-height:1.7;">
+          <span style="color:#60a5fa">Portfolio</span>   name, title, bio, email, phone, links, photo_path, resume_path<br>
+          <span style="color:#60a5fa">Project</span>     title, desc, tech_stack(JSON), image, video_url, featured, order<br>
+          <span style="color:#60a5fa">Certificate</span> title, issuer, date, image_path, pdf_path, category<br>
+          <span style="color:#60a5fa">Education</span>   degree, institution, year_start/end, grade, marksheet_path<br>
+          <span style="color:#60a5fa">Skill</span>       name, category, level(1-100), icon<br>
+          <span style="color:#60a5fa">Service</span>     title, desc, price_label, features(JSON), featured<br>
+          <span style="color:#60a5fa">Photo</span>       caption, path, category<br>
+          <span style="color:#60a5fa">Message</span>     name, email, subject, body, created_at, is_read<br>
+          <span style="color:#60a5fa">Theme</span>       color_bg, color_primary, font_heading, card_style, radius<br>
+          <span style="color:#60a5fa">SectionConfig</span> key, label, visible, order, deletable, deleted
+        </div>
+      </div>
+      <div class="card">
+        <h4>API Surface</h4>
+        <div style="background:#0f172a;border-radius:8px;padding:14px;font-family:'Fira Code',monospace;font-size:10.5px;color:#e2e8f0;line-height:1.7;">
+          <span style="color:#6ee7b7">PUBLIC (no auth):</span><br>
+          &nbsp;GET  /api/data    → PublicData (all sections)<br>
+          &nbsp;GET  /api/theme   → ThemeOut<br>
+          &nbsp;GET  /api/resume  → FileResponse (PDF)<br>
+          &nbsp;POST /api/contact → save Message to DB<br><br>
+          <span style="color:#fbbf24">ADMIN (JWT Bearer):</span><br>
+          &nbsp;POST /api/admin/login<br>
+          &nbsp;PATCH/POST + files → portfolio, resume, photo<br>
+          &nbsp;CRUD /api/admin/projects|certs|education|skills<br>
+          &nbsp;CRUD /api/admin/services|photos<br>
+          &nbsp;GET/PATCH → messages, sections, theme
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ SECTION 3: AUTH + DB DEEP DIVE ════════════════ -->
+  <div class="section-block page-break">
+    <div class="section-header">
+      <div class="section-num">3</div>
+      <div>
+        <div class="section-title">Authentication &amp; Database Deep Dive</div>
+        <div class="section-subtitle">JWT, bcrypt, async SQLAlchemy — how it all connects</div>
+      </div>
+    </div>
+
+    <h4 style="margin-bottom:12px;">JWT Authentication Flow</h4>
+    <div class="card card-blue">
+      <div style="background:#0f172a;border-radius:8px;padding:16px;font-family:'Fira Code',monospace;font-size:11px;color:#e2e8f0;line-height:1.8;">
+<span style="color:#64748b"># auth.py — token creation:</span><br>
+<span style="color:#60a5fa">def</span> create_access_token(username: str) → str:<br>
+&nbsp;&nbsp;payload = {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#fbbf24">"sub"</span>: username,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#fbbf24">"exp"</span>: datetime.utcnow() + timedelta(minutes=settings.expire_minutes)<br>
+&nbsp;&nbsp;}<br>
+&nbsp;&nbsp;<span style="color:#60a5fa">return</span> jwt.encode(payload, settings.SECRET_KEY, algorithm=<span style="color:#fbbf24">"HS256"</span>)<br><br>
+<span style="color:#64748b"># Dependency on every protected route:</span><br>
+<span style="color:#60a5fa">async def</span> get_current_admin(token = Depends(oauth2_scheme)):<br>
+&nbsp;&nbsp;<span style="color:#60a5fa">try</span>:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;payload = jwt.decode(token, settings.SECRET_KEY, algorithms=[<span style="color:#fbbf24">"HS256"</span>])<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#60a5fa">return</span> payload[<span style="color:#fbbf24">"sub"</span>]  <span style="color:#64748b"># returns username</span><br>
+&nbsp;&nbsp;<span style="color:#60a5fa">except</span> JWTError:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#60a5fa">raise</span> HTTPException(status_code=<span style="color:#6ee7b7">401</span>, detail=<span style="color:#fbbf24">"Invalid or expired token"</span>)
+      </div>
+    </div>
+
+    <h4 style="margin-bottom:12px;">Async SQLAlchemy Pattern</h4>
+    <div class="card card-cyan">
+      <div style="background:#0f172a;border-radius:8px;padding:16px;font-family:'Fira Code',monospace;font-size:11px;color:#e2e8f0;line-height:1.8;">
+<span style="color:#64748b"># database.py — engine setup:</span><br>
+engine = create_async_engine(<span style="color:#fbbf24">"sqlite+aiosqlite:///portfolio.db"</span>, echo=<span style="color:#6ee7b7">False</span>)<br>
+AsyncSessionLocal = async_sessionmaker(engine, expire_on_commit=<span style="color:#6ee7b7">False</span>)<br><br>
+<span style="color:#64748b"># Dependency injected into every route:</span><br>
+<span style="color:#60a5fa">async def</span> get_db():<br>
+&nbsp;&nbsp;<span style="color:#60a5fa">async with</span> AsyncSessionLocal() <span style="color:#60a5fa">as</span> session:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#60a5fa">yield</span> session  <span style="color:#64748b"># session auto-closes after route handler returns</span><br><br>
+<span style="color:#64748b"># In a route handler:</span><br>
+<span style="color:#60a5fa">async def</span> get_public_data(db: AsyncSession = Depends(get_db)):<br>
+&nbsp;&nbsp;projects = (<span style="color:#60a5fa">await</span> db.execute(select(Project).order_by(Project.order))).scalars().all()<br>
+&nbsp;&nbsp;<span style="color:#64748b"># NEVER: db.execute(...) without await — causes MissingGreenlet error</span>
+      </div>
+    </div>
+
+    <h4 style="margin-bottom:12px;">Pydantic v2 ORM Integration</h4>
+    <div class="card">
+      <div style="background:#0f172a;border-radius:8px;padding:16px;font-family:'Fira Code',monospace;font-size:11px;color:#e2e8f0;line-height:1.8;">
+<span style="color:#64748b"># schemas.py — response schema:</span><br>
+<span style="color:#60a5fa">class</span> ProjectOut(BaseModel):<br>
+&nbsp;&nbsp;id: int; title: str; tech_stack: list[str] = []; featured: bool = <span style="color:#6ee7b7">False</span><br>
+&nbsp;&nbsp;github_url: str | <span style="color:#6ee7b7">None</span>; live_url: str | <span style="color:#6ee7b7">None</span><br>
+&nbsp;&nbsp;model_config = ConfigDict(from_attributes=<span style="color:#6ee7b7">True</span>)  <span style="color:#64748b"># replaces orm_mode</span><br><br>
+<span style="color:#64748b"># In route — ORM object → Pydantic:</span><br>
+project_schema = ProjectOut.model_validate(orm_project_obj)  <span style="color:#64748b"># replaces from_orm()</span><br><br>
+<span style="color:#64748b"># response_model enforces output shape — no accidental data leaks:</span><br>
+@router.get(<span style="color:#fbbf24">"/api/data"</span>, response_model=PublicData)
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ SECTION 4: 10-MIN INTERVIEW SCRIPT ══════════ -->
+  <div class="section-block page-break">
+    <div class="section-header">
+      <div class="section-num">4</div>
+      <div>
+        <div class="section-title">10-Minute Interview Script</div>
+        <div class="section-subtitle">Spoken, natural, minute-by-minute — read until it sounds natural</div>
+      </div>
+    </div>
+
+    <div class="script-block">
+      <div class="script-header">
+        <div class="script-topic">Minute 0–1 &nbsp;|&nbsp; The Problem</div>
+        <div class="script-time">0:00 → 1:00</div>
+      </div>
+      <div class="script-body">"Most portfolio websites fall into one of two failure modes: either they're static HTML that requires a code push every time you want to add a project, or they're built on WordPress — which is PHP-based, plugin-dependent, and frankly doesn't demonstrate engineering skill. I built this as a middle ground: a fully custom portfolio platform where I control every line of code, but where updating content is as simple as logging into an admin dashboard. No code changes, no redeployment — just log in, edit, save, and it's live instantly."</div>
+      <div class="script-tip"><strong>Tip:</strong> "No code changes, no redeployment" is the product value prop. Say it clearly and confidently.</div>
+    </div>
+
+    <div class="script-block">
+      <div class="script-header">
+        <div class="script-topic">Minute 1–3 &nbsp;|&nbsp; Architecture</div>
+        <div class="script-time">1:00 → 3:00</div>
+      </div>
+      <div class="script-body">"Architecturally, there are two layers. The backend is a FastAPI application with async SQLAlchemy on SQLite — async throughout, so every database query and every file write is non-blocking. The frontend is a single-page application built in vanilla JavaScript — no React, no Vue, no build toolchain. The two layers talk through a REST API with two zones: a public API that anyone can call to get portfolio data, and a protected admin API behind JWT authentication.<br><br>The public API is designed for efficiency: one GET /api/data endpoint returns all portfolio content in a single payload — projects, skills, certificates, education, services, photos, section configuration, everything. The frontend makes one fetch call, renders everything, and applies the section configuration — which controls which sections are visible and in what order."</div>
+      <div class="script-tip"><strong>Tip:</strong> "One fetch call, renders everything" shows you think about performance and user experience, not just code structure.</div>
+    </div>
+
+    <div class="script-block">
+      <div class="script-header">
+        <div class="script-topic">Minute 3–6 &nbsp;|&nbsp; Technical Depth</div>
+        <div class="script-time">3:00 → 6:00</div>
+      </div>
+      <div class="script-body">"Let me walk through a few decisions in detail. Authentication is JWT — stateless, so there's no session table in the database. The admin logs in with a bcrypt-hashed password. The server returns a HS256-signed token. Every subsequent admin request carries it as a Bearer header, and FastAPI's dependency injection resolves the token verification automatically on every protected route.<br><br>For file uploads — profile photo, project screenshots, certificate images, resume PDF — I use python-multipart for parsing, Pillow to validate that uploaded files are actually valid images before writing them, and aiofiles for async writes. Files are stored on disk, paths in the database — not binary content in the DB. The theme system is interesting: nine customizable fields — colors, fonts, card style, border radius — are stored in a Theme table. They're injected as CSS variables before the page renders using an inline script in the document head, which prevents the flash of default styling you'd otherwise see while the JS loads."</div>
+      <div class="script-tip"><strong>Tip:</strong> "Prevents the flash of default styling" is a user experience detail that shows you think beyond just making it work.</div>
+    </div>
+
+    <div class="script-block">
+      <div class="script-header">
+        <div class="script-topic">Minute 6–8 &nbsp;|&nbsp; Design Decisions</div>
+        <div class="script-time">6:00 → 8:00</div>
+      </div>
+      <div class="script-body">"A few design decisions I want to highlight. First, I chose SQLite over PostgreSQL deliberately — not as a shortcut. For a personal portfolio with one admin and read-heavy public traffic, SQLite is correct. Zero ops, backup is one file copy, handles hundreds of concurrent readers. PostgreSQL would add operational complexity with zero benefit at this scale. Second, vanilla JavaScript over React. A portfolio SPA has no complex state management — it fetches data, renders HTML, attaches event listeners. React's 40 kilobytes of overhead and a build toolchain aren't justified. Third, the single aggregate API endpoint. Rather than the frontend making separate calls for projects, skills, certs, and so on, one request returns everything. One loading state, full render, cacheable at CDN level. The lifespan hook in FastAPI runs database initialization and seed data on startup — idempotent, so it's safe to restart without corrupting data."</div>
+      <div class="script-tip"><strong>Tip:</strong> "I chose SQLite deliberately — not as a shortcut" is important. Always frame trade-offs as conscious decisions, not limitations.</div>
+    </div>
+
+    <div class="script-block">
+      <div class="script-header">
+        <div class="script-topic">Minute 8–9 &nbsp;|&nbsp; Challenges</div>
+        <div class="script-time">8:00 → 9:00</div>
+      </div>
+      <div class="script-body">"The async SQLAlchemy setup was the trickiest part. Mixing synchronous and asynchronous patterns causes MissingGreenlet errors that are difficult to debug — the fix is strict discipline: async only, everywhere. The section reordering feature required reordering actual DOM elements after initial render, then re-initializing the Intersection Observer for scroll animations. And the theme flash prevention required an inline script in the document head that fetches the theme and injects CSS variables before the browser paints any content — the order matters; moving it to app.js would cause a visible flash."</div>
+      <div class="script-tip"><strong>Tip:</strong> Mentioning "MissingGreenlet errors" by name shows you've actually debugged async SQLAlchemy — this is distinctive and memorable.</div>
+    </div>
+
+    <div class="script-block">
+      <div class="script-header">
+        <div class="script-topic">Minute 9–10 &nbsp;|&nbsp; Conclusion</div>
+        <div class="script-time">9:00 → 10:00</div>
+      </div>
+      <div class="script-body">"This project demonstrates that you don't need a heavy stack to build something production-grade. FastAPI, SQLAlchemy, Pydantic v2, vanilla JavaScript — each chosen deliberately for the right reasons. The decisions that feel 'simple' — SQLite, vanilla JS, one API endpoint — are actually the disciplined choices. It's easy to over-engineer. It's harder to identify exactly how much complexity a problem actually needs and stop there. What I'd add in production: Redis for session state if I needed multiple instances, S3 for file storage to decouple from the server filesystem, and Alembic for database migrations to handle schema changes safely. But for the current use case, the system is right-sized, deployed, and working."</div>
+      <div class="script-tip"><strong>Tip:</strong> "It's harder to identify exactly how much complexity a problem actually needs and stop there" — this is the sentence interviewers remember. Pause after saying it.</div>
+    </div>
+  </div>
+
+  <!-- ══ SECTION 5: CORE CONCEPTS ══════════════════════ -->
+  <div class="section-block page-break">
+    <div class="section-header">
+      <div class="section-num">5</div>
+      <div>
+        <div class="section-title">Core to Intermediate Concepts</div>
+        <div class="section-subtitle">Every concept explained with real examples from the portfolio project</div>
+      </div>
+    </div>
+
+    <div class="concept">
+      <div class="concept-header">
+        <span class="concept-tag">Core</span>
+        <span class="concept-name">REST API Design &amp; HTTP Methods</span>
+      </div>
+      <div class="concept-body">
+        <p>REST (Representational State Transfer) uses HTTP methods to express intent: GET (read), POST (create), PUT (full update), PATCH (partial update), DELETE (remove). Each endpoint represents a resource.</p>
+        <div class="example">
+<span class="comment"># Portfolio REST API examples:</span>
+<span class="key">GET</span>    /api/data              <span class="comment">→ read all public portfolio data</span>
+<span class="key">POST</span>   /api/contact           <span class="comment">→ create a new contact message</span>
+<span class="key">POST</span>   /api/admin/projects    <span class="comment">→ create a new project</span>
+<span class="key">PUT</span>    /api/admin/projects/5  <span class="comment">→ fully replace project with id=5</span>
+<span class="key">PATCH</span>  /api/admin/portfolio   <span class="comment">→ update specific fields of portfolio</span>
+<span class="key">DELETE</span> /api/admin/photos/3    <span class="comment">→ delete photo with id=3</span>
+
+<span class="comment"># HTTP status codes used:</span>
+200 OK          <span class="comment">→ successful read/update</span>
+201 Created     <span class="comment">→ new resource created</span>
+401 Unauthorized <span class="comment">→ missing or invalid JWT</span>
+404 Not Found   <span class="comment">→ resource doesn't exist</span>
+422 Unprocessable Entity <span class="comment">→ Pydantic validation failed</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="concept">
+      <div class="concept-header">
+        <span class="concept-tag">Core</span>
+        <span class="concept-name">JWT — JSON Web Tokens</span>
+      </div>
+      <div class="concept-body">
+        <p>JWT is a compact, self-contained token format for stateless authentication. No session stored in DB — the token itself carries the user's identity and expiry time, signed with a secret key.</p>
+        <div class="example">
+<span class="comment"># JWT structure: header.payload.signature (base64 encoded, dot-separated)</span>
+
+<span class="comment"># Payload (decoded):</span>
+{
+  <span class="key">"sub"</span>: <span class="str">"admin"</span>,          <span class="comment">← subject (username)</span>
+  <span class="key">"exp"</span>: <span class="val">1740012345</span>      <span class="comment">← expiry timestamp (Unix)</span>
+}
+
+<span class="comment"># Signature: HMAC-SHA256(base64(header) + "." + base64(payload), SECRET_KEY)
+# Tamper-proof: changing payload invalidates signature</span>
+
+<span class="comment"># Why stateless? No DB lookup on every request — just crypto verification:</span>
+jwt.decode(token, SECRET_KEY, algorithms=[<span class="str">"HS256"</span>])  <span class="comment">← ~1ms, no DB</span>
+<span class="comment"># vs Session: SELECT * FROM sessions WHERE id=token  ← DB query each time</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="concept">
+      <div class="concept-header">
+        <span class="concept-tag">Core</span>
+        <span class="concept-name">Async / Await in Python</span>
+      </div>
+      <div class="concept-body">
+        <p>Async allows a single thread to handle multiple I/O-bound operations concurrently. While waiting for a DB query or file write, the event loop processes other requests.</p>
+        <div class="example">
+<span class="comment"># Synchronous: thread BLOCKS during I/O</span>
+<span class="key">def</span> get_data(db):
+  projects = db.execute(select(Project)).all()  <span class="comment">← thread waits here (5ms)</span>
+  <span class="comment"># During those 5ms, no other requests can be handled</span>
+
+<span class="comment"># Async: event loop handles other requests during I/O wait</span>
+<span class="key">async def</span> get_data(db: AsyncSession):
+  projects = (<span class="key">await</span> db.execute(select(Project))).scalars().all()
+  <span class="comment"># During DB wait, event loop processes 50 other requests</span>
+
+<span class="comment"># FastAPI: declare routes as async def → event loop manages concurrency
+# Under 100 concurrent users, async = no extra infrastructure needed</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="concept">
+      <div class="concept-header">
+        <span class="concept-tag">Core</span>
+        <span class="concept-name">Dependency Injection (FastAPI Depends)</span>
+      </div>
+      <div class="concept-body">
+        <p>FastAPI's <code>Depends()</code> resolves dependencies per-request. A DB session, current user, or any shared resource is created fresh for each request and auto-cleaned up.</p>
+        <div class="example">
+<span class="comment"># Without DI — messy, hard to test:</span>
+<span class="key">async def</span> get_projects():
+  db = AsyncSessionLocal()  <span class="comment">← manual session management</span>
+  <span class="key">try</span>: ...
+  <span class="key">finally</span>: <span class="key">await</span> db.close()  <span class="comment">← repeated everywhere</span>
+
+<span class="comment"># With Depends() — clean, composable, testable:</span>
+<span class="key">async def</span> get_projects(db: AsyncSession = Depends(get_db)):
+  <span class="comment"># FastAPI: resolves get_db() → yields session → passes to function</span>
+  <span class="comment"># After function returns: closes session automatically</span>
+  ...
+
+<span class="comment"># Chained dependencies — auth uses db:</span>
+<span class="key">async def</span> admin_route(
+  user = Depends(get_current_admin),  <span class="comment">← verifies JWT → returns username</span>
+  db   = Depends(get_db)              <span class="comment">← fresh session</span>
+): ...
+<span class="comment"># In tests: app.dependency_overrides[get_db] = get_test_db  ← easy mock</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="concept">
+      <div class="concept-header">
+        <span class="concept-tag intermediate">Intermediate</span>
+        <span class="concept-name">Pydantic v2 — Schema Validation</span>
+      </div>
+      <div class="concept-body">
+        <p>Pydantic v2 validates, parses, and serializes data. It's the "type-safe layer" between raw HTTP requests and your business logic — if data doesn't match the schema, it raises a 422 error automatically.</p>
+        <div class="example">
+<span class="comment"># Request schema — validates incoming data:</span>
+<span class="key">class</span> ContactForm(BaseModel):
+  name:    str = Field(..., min_length=<span class="val">2</span>, max_length=<span class="val">100</span>)
+  email:   EmailStr                         <span class="comment">← validates email format</span>
+  subject: str | <span class="val">None</span> = <span class="val">None</span>               <span class="comment">← optional field</span>
+  body:    str = Field(..., min_length=<span class="val">10</span>) <span class="comment">← minimum length enforced</span>
+
+<span class="comment"># Response schema — prevents data leaks:</span>
+<span class="key">class</span> ProjectOut(BaseModel):
+  id: int; title: str; featured: bool
+  <span class="comment"># NOT included: internal DB fields, audit timestamps</span>
+  model_config = ConfigDict(from_attributes=<span class="val">True</span>)  <span class="comment">← read from ORM objects</span>
+
+<span class="comment"># Pydantic v2 vs v1:
+# v1: orm_mode = True,  from_orm(obj)
+# v2: from_attributes=True,  model_validate(obj)  ← Rust-based, 5-50x faster</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="concept">
+      <div class="concept-header">
+        <span class="concept-tag intermediate">Intermediate</span>
+        <span class="concept-name">SQLAlchemy ORM — Models &amp; Queries</span>
+      </div>
+      <div class="concept-body">
+        <p>SQLAlchemy ORM maps Python classes to database tables. Each class attribute maps to a column. Queries use Python syntax instead of raw SQL.</p>
+        <div class="example">
+<span class="comment"># ORM Model definition:</span>
+<span class="key">class</span> Project(Base):
+  __tablename__ = <span class="str">"projects"</span>
+  id:       Mapped[int]  = mapped_column(Integer, primary_key=<span class="val">True</span>)
+  title:    Mapped[str]  = mapped_column(String(<span class="val">200</span>), nullable=<span class="val">False</span>)
+  featured: Mapped[bool] = mapped_column(Boolean, default=<span class="val">False</span>)
+  order:    Mapped[int]  = mapped_column(Integer, default=<span class="val">0</span>)
+  tech_stack: Mapped[str] = mapped_column(Text, default=<span class="str">"[]"</span>)  <span class="comment"># JSON string</span>
+
+<span class="comment"># Async queries:</span>
+<span class="comment"># SELECT * FROM projects ORDER BY "order"</span>
+projects = (<span class="key">await</span> db.execute(select(Project).order_by(Project.order))).scalars().all()
+
+<span class="comment"># INSERT:</span>
+new_proj = Project(title=<span class="str">"MindEase"</span>, featured=<span class="val">True</span>)
+db.add(new_proj)
+<span class="key">await</span> db.commit()
+<span class="key">await</span> db.refresh(new_proj)  <span class="comment">← loads DB-generated id back into object</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="concept">
+      <div class="concept-header">
+        <span class="concept-tag intermediate">Intermediate</span>
+        <span class="concept-name">bcrypt Password Hashing</span>
+      </div>
+      <div class="concept-body">
+        <p>Passwords must never be stored in plaintext. bcrypt is a one-way hashing algorithm designed to be slow — making brute-force attacks computationally expensive.</p>
+        <div class="example">
+<span class="comment"># passlib[bcrypt] — setup:</span>
+<span class="key">from</span> passlib.context <span class="key">import</span> CryptContext
+pwd_context = CryptContext(schemes=[<span class="str">"bcrypt"</span>], deprecated=<span class="str">"auto"</span>)
+
+<span class="comment"># Hash a password (done once at admin setup):</span>
+hashed = pwd_context.hash(<span class="str">"my_secure_password"</span>)
+<span class="comment"># → "$2b$12$K8X5bLs2..." (bcrypt hash with salt, 60 chars)</span>
+
+<span class="comment"># Verify at login (constant-time comparison — prevents timing attacks):</span>
+is_valid = pwd_context.verify(<span class="str">"my_secure_password"</span>, hashed)  <span class="comment">→ True</span>
+is_valid = pwd_context.verify(<span class="str">"wrong_password"</span>,    hashed)  <span class="comment">→ False</span>
+
+<span class="comment"># Why slow by design? work factor = 12 → ~100ms per hash
+# Brute force 1M passwords: 100ms × 1M = 27 hours
+# vs SHA-256 (fast): 100ns × 1M = 0.1 seconds</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="concept">
+      <div class="concept-header">
+        <span class="concept-tag intermediate">Intermediate</span>
+        <span class="concept-name">FastAPI Lifespan &amp; Startup Events</span>
+      </div>
+      <div class="concept-body">
+        <p>The <code>lifespan</code> context manager runs initialization code on startup and cleanup on shutdown — ensuring the database and directories exist before the first request arrives.</p>
+        <div class="example">
+<span class="comment"># main.py — lifespan context manager:</span>
+<span class="key">from</span> contextlib <span class="key">import</span> asynccontextmanager
+
+@asynccontextmanager
+<span class="key">async def</span> lifespan(app: FastAPI):
+  <span class="comment"># ── STARTUP ────────────────────────────</span>
+  <span class="key">await</span> init_db()          <span class="comment">← creates all tables (idempotent)</span>
+  <span class="key">async with</span> get_db_ctx() <span class="key">as</span> db:
+    <span class="key">await</span> seed_db(db)      <span class="comment">← inserts defaults if empty</span>
+    <span class="key">await</span> seed_sections(db) <span class="comment">← inserts 9 sections if empty</span>
+  os.makedirs(<span class="str">"uploads/projects"</span>, exist_ok=<span class="val">True</span>)
+  os.makedirs(<span class="str">"uploads/photos"</span>,   exist_ok=<span class="val">True</span>)
+  <span class="comment"># ── APP RUNS ───────────────────────────</span>
+  <span class="key">yield</span>
+  <span class="comment"># ── SHUTDOWN ───────────────────────────</span>
+  <span class="comment">pass  # close connections, cleanup</span>
+
+app = FastAPI(lifespan=lifespan)
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ SECTION 6: Q&A BANK ══════════════════════════ -->
+  <div class="section-block page-break">
+    <div class="section-header">
+      <div class="section-num">6</div>
+      <div>
+        <div class="section-title">Technical Q&amp;A Bank</div>
+        <div class="section-subtitle">30 questions — backend, auth, database, frontend, architecture</div>
+      </div>
+    </div>
+
+    <h3 style="margin-bottom:16px;">Part A — Core Backend (15 Questions)</h3>
+
+    <div class="qa-item">
+      <div class="qa-q"><div class="qa-q-num">1</div>Why FastAPI over Flask or Django?</div>
+      <div class="qa-a">FastAPI is async-native (ASGI), has automatic OpenAPI/Swagger docs from type hints, and uses Pydantic for request/response validation out of the box. Flask is WSGI (sync by default) — adding async is a workaround. Django brings ORM, templating, admin, and auth that we'd override anyway. FastAPI is purpose-built for JSON API + async I/O, which is exactly what this project needs.</div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q"><div class="qa-q-num">2</div>What's the difference between WSGI and ASGI?</div>
+      <div class="qa-a">WSGI (Web Server Gateway Interface) is synchronous — one request per thread. Under load, you need many threads or processes. ASGI (Asynchronous Server Gateway Interface) is async — one thread can handle many concurrent connections by switching tasks during I/O waits. FastAPI is ASGI, served by uvicorn. For I/O-bound applications (DB queries, file reads, external APIs), ASGI dramatically improves concurrency without adding infrastructure.</div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q"><div class="qa-q-num">3</div>Explain your async SQLAlchemy setup.</div>
+      <div class="qa-a"><code>create_async_engine</code> with the <code>aiosqlite</code> driver. <code>async_sessionmaker</code> creates per-request sessions via the <code>get_db()</code> dependency. All queries use <code>await db.execute(select(Model))</code>. The critical rule: never mix sync and async SQLAlchemy patterns — it causes <code>MissingGreenlet</code> errors because SQLAlchemy's async mode runs in a greenlet context. Tables are created at startup via <code>async with engine.begin() as conn: await conn.run_sync(Base.metadata.create_all)</code>.</div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q"><div class="qa-q-num">4</div>How does Pydantic v2 differ from v1?</div>
+      <div class="qa-a">v2 is a complete rewrite in Rust — 5–50x faster validation. Breaking changes: <code>model_validate()</code> replaces <code>from_orm()</code>, <code>ConfigDict(from_attributes=True)</code> replaces <code>class Config: orm_mode = True</code>, validators use <code>@field_validator</code> instead of <code>@validator</code>. v2 is stricter about type coercion by default. For this project: all schemas use <code>model_validate(orm_obj)</code> to convert SQLAlchemy ORM objects to Pydantic response schemas.</div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q"><div class="qa-q-num">5</div>How does your JWT auth work end-to-end?</div>
+      <div class="qa-a">Admin POSTs credentials to <code>/api/admin/login</code>. Server verifies username matches settings and bcrypt-verifies the password. If valid, creates a JWT with <code>{"sub": username, "exp": expiry}</code> signed with <code>SECRET_KEY</code> using HS256. Token returned to client, stored in localStorage. Every protected request sends <code>Authorization: Bearer &lt;token&gt;</code>. <code>get_current_admin()</code> Depends extracts the token, decodes it with <code>python-jose</code>, returns username or raises 401.</div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q"><div class="qa-q-num">6</div>Why store file paths in DB rather than binary content?</div>
+      <div class="qa-a">Storing binary in DB (BLOBs) bloats database size, makes backups large and slow, prevents CDN caching, and adds DB load for every file request. The filesystem (or S3) is optimized for binary file storage and serving. The DB is optimized for queryable structured data. Storing paths keeps the DB small and fast; files are served directly as static assets without involving the Python application layer.</div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q"><div class="qa-q-num">7</div>How does the theme flash prevention work?</div>
+      <div class="qa-a">An inline <code>&lt;script&gt;</code> in <code>&lt;head&gt;</code> (before any body content) runs an async IIFE that calls <code>fetch('/api/theme')</code> and injects CSS variables into <code>&lt;style id="theme-vars"&gt;</code>. The browser processes the head before painting the body — so theme variables exist before any visible rendering. Moving this to <code>app.js</code> (which loads at body end) would cause a visible flash of default colors. The try-catch ensures a theme API failure doesn't break the page.</div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q"><div class="qa-q-num">8</div>Why Vanilla JS over React/Vue?</div>
+      <div class="qa-a">A portfolio SPA fetches data once, renders HTML sections, and attaches a handful of event listeners. React adds 40KB+ of JS overhead, a build toolchain (node, npm, webpack/vite), and component state complexity that provides zero benefit here. Vanilla JS loads instantly, requires no build step, and is easier to debug. It also demonstrates JavaScript fundamentals rather than framework knowledge — which is arguably more impressive for an engineering portfolio.</div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q"><div class="qa-q-num">9</div>How does section reordering work end-to-end?</div>
+      <div class="qa-a">Admin drags sections in SortableJS UI → click "Save Order" → PATCH <code>/api/admin/sections/reorder</code> with <code>[{id: 1, order: 1}, ...]</code> → DB updated. On portfolio load, <code>applySectionConfig()</code> reads sections sorted by <code>order</code>, then calls <code>document.body.appendChild(sectionEl)</code> for each — which moves each <code>&lt;section&gt;</code> to the end of body in the correct order. Nav links are rebuilt to match. Intersection Observer is re-initialized with a 150ms delay to allow DOM to settle.</div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q"><div class="qa-q-num">10</div>Why aggregate all data in /api/data instead of separate endpoints?</div>
+      <div class="qa-a">Portfolio visitors should see content immediately without a waterfall of loading states. Separate endpoints (GET /projects, GET /skills, etc.) would mean 7+ fetch calls loading in stages — poor perceived performance. One call, one loading state, full render. The payload is a few KB of JSON — negligible bandwidth. Additionally, the response is cacheable at CDN level with a short TTL, so return visitors get it instantly from cache.</div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q"><div class="qa-q-num">11</div>How does Pillow validate uploaded files?</div>
+      <div class="qa-a"><code>PIL.Image.open(file)</code> raises an exception if the file is not a valid image format. This runs before writing to disk. It catches: renamed non-image files (e.g., a PDF renamed to .jpg), corrupted images, and unsupported formats. After validation, optional resizing uses <code>image.thumbnail((max_w, max_h))</code> to constrain large uploads. The file is then saved with <code>aiofiles.open(path, 'wb')</code> for async disk write.</div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q"><div class="qa-q-num">12</div>What happens on first run with an empty database?</div>
+      <div class="qa-a">The <code>lifespan</code> hook: (1) <code>init_db()</code> runs <code>metadata.create_all</code> — creates all 10 tables if they don't exist (idempotent). (2) <code>seed_db()</code> checks if a Portfolio row exists — if not, inserts a placeholder row. (3) <code>seed_sections()</code> checks if <code>section_config</code> is empty — if so, inserts 9 default sections with default visibility and order. The portfolio renders with placeholder content. Admin logs in and fills it in through the dashboard.</div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q"><div class="qa-q-num">13</div>What is the lifespan pattern and why use it over @app.on_event?</div>
+      <div class="qa-a"><code>lifespan</code> is the modern FastAPI pattern (v0.93+). It's a context manager: code before <code>yield</code> runs on startup, code after on shutdown. <code>@app.on_event("startup")</code> was deprecated because it didn't compose well (multiple startup handlers were hard to order) and didn't support cleanup. Lifespan is cleaner: one function, clear startup/shutdown boundary, and works with pytest's async fixtures for testing.</div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q"><div class="qa-q-num">14</div>How would you add rate limiting to the contact form?</div>
+      <div class="qa-a"><code>slowapi</code> (fastapi-compatible): add <code>@limiter.limit("3/hour")</code> decorator on the contact endpoint, keyed by client IP. Returns HTTP 429 if limit exceeded. For production: use Redis as the rate-limit storage backend (instead of in-memory dict) so limits persist across restarts and are shared across multiple instances. Also add honeypot fields in the HTML form — bots fill them, humans don't.</div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q"><div class="qa-q-num">15</div>How would you write tests for this project?</div>
+      <div class="qa-a"><code>pytest</code> + <code>httpx.AsyncClient</code> for async API tests. Override the <code>get_db</code> dependency with a test DB: <code>app.dependency_overrides[get_db] = get_test_db</code> using in-memory SQLite. Test cases: public endpoints return correct Pydantic schemas; admin endpoints return 401 without token; login returns valid JWT; CRUD operations persist and return correct data; file upload rejects invalid files; contact form saves to DB. Use <code>pytest-asyncio</code> for <code>async def</code> test functions.</div>
+    </div>
+
+    <h3 style="margin-bottom:16px;margin-top:30px;">Part B — Architecture Design (5 Questions)</h3>
+
+    <div class="qa-item">
+      <div class="qa-q"><div class="qa-q-num">1</div>How would you scale this to a multi-user portfolio SaaS?</div>
+      <div class="qa-a">Add <code>owner_id</code> (UUID) foreign key to all models. JWT payload carries <code>owner_id</code>. Public endpoints resolve owner by subdomain or slug. Replace SQLite with PostgreSQL. Replace local file storage with S3 (per-owner prefix). Add a <code>Plan</code> model for free/paid tiers. Authentication becomes multi-user: registration, email verification, password reset flows. Add Alembic for migrations — critical once multiple users have data.</div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q"><div class="qa-q-num">2</div>How would you replace file storage with S3?</div>
+      <div class="qa-a">Install <code>aioboto3</code>. Create a <code>storage.py</code> service with <code>upload_file(file_bytes, key) → str</code> returning the S3 URL. Replace every <code>aiofiles.open(path, 'wb')</code> with <code>await storage.upload_file(content, key)</code>. Store S3 key in DB instead of local path. Serve files via S3 presigned URLs or CloudFront CDN. Add lifecycle policies for automatic cleanup of orphaned files when DB records are deleted.</div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q"><div class="qa-q-num">3</div>How would you add database migrations?</div>
+      <div class="qa-a">Alembic: <code>alembic init alembic</code> → configure with <code>DATABASE_URL</code>. Replace <code>init_db()</code> (create_all) with <code>alembic upgrade head</code> in the startup command. Generate migrations with <code>alembic revision --autogenerate -m "add column"</code>. This allows adding columns, renaming tables, and changing constraints without dropping and recreating tables — essential for production where existing data must be preserved. Add migration step to CI/CD pipeline before app startup.</div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q"><div class="qa-q-num">4</div>How would you implement a CDN strategy?</div>
+      <div class="qa-a"><code>/api/data</code>: Add <code>Cache-Control: public, max-age=300, stale-while-revalidate=60</code>. Admin endpoint clears CDN cache (Cloudflare API) on content update. Static assets (<code>/css/</code>, <code>/js/</code>): <code>Cache-Control: immutable, max-age=31536000</code> with content-hash filenames (requires build step). Uploaded files: serve from S3 + CloudFront with long-lived cache. Result: near-zero backend load for public traffic after first visit.</div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q"><div class="qa-q-num">5</div>How would you add a CI/CD pipeline?</div>
+      <div class="qa-a">GitHub Actions: on push to <code>main</code> → (1) <code>ruff</code> lint check, (2) <code>pytest</code> against in-memory SQLite test DB, (3) build Docker image with multi-stage build (builder installs deps, final image is slim), (4) push to container registry (GHCR), (5) deploy via Render/Railway webhook or SSH deploy. Separate staging and production environments. Migration step (<code>alembic upgrade head</code>) runs before app starts in Docker entrypoint.</div>
+    </div>
+
+    <h3 style="margin-bottom:16px;margin-top:30px;">Part C — "Why Not X?" (5 Questions)</h3>
+
+    <div class="qa-item">
+      <div class="qa-q"><div class="qa-q-num">1</div>Why SQLite over PostgreSQL?</div>
+      <div class="qa-a">For a personal portfolio with one admin and read-heavy public traffic, SQLite is the correct tool. Zero ops overhead, backup = copy one file, no separate server process, sufficient for hundreds of concurrent readers (SQLite WAL mode). PostgreSQL adds: connection pooling, separate server process, password management, pg_hba.conf — all overhead with zero benefit at this scale. "Use the right tool" means choosing the simpler tool when it's sufficient, not defaulting to the complex one.</div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q"><div class="qa-q-num">2</div>Why not use a headless CMS like Contentful or Sanity?</div>
+      <div class="qa-a">Headless CMSes add: monthly cost ($20–$300/month), external API dependency (portfolio breaks if CMS is down), vendor lock-in, and proprietary data models. They solve the same content management problem but take control away. Building the admin dashboard demonstrates full-stack engineering skill — data modeling, CRUD APIs, JWT auth, file uploads. Using Contentful would demonstrate only API integration. The portfolio is itself a portfolio of engineering ability.</div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q"><div class="qa-q-num">3</div>Why not GraphQL?</div>
+      <div class="qa-a">GraphQL shines when: multiple clients need different data shapes, you have a complex graph of related entities, or you want to eliminate overfetching across many endpoints. None of these apply: there's one client (the portfolio SPA), the data shape is fixed and known, and the aggregate <code>/api/data</code> endpoint already eliminates overfetching without GraphQL's added complexity (schema definition, resolvers, DataLoader for N+1 prevention). REST is simpler, better-understood, and sufficient.</div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q"><div class="qa-q-num">4</div>Why not store JWT in httpOnly cookies instead of localStorage?</div>
+      <div class="qa-a">httpOnly cookies are more secure against XSS (JS can't access them). For a public-facing application, this is the right choice. For this single-admin internal tool, localStorage was chosen for simplicity — the admin is a trusted user, the dashboard is not publicly exposed, and there's no sensitive user data at stake. Production hardening would switch to httpOnly cookies with SameSite=Strict + CSRF protection. The trade-off was conscious, not accidental.</div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q"><div class="qa-q-num">5</div>Why not use SQLAlchemy's relationship() and lazy loading?</div>
+      <div class="qa-a">SQLAlchemy relationships with lazy loading are sync by default — in async mode, accessing a lazy-loaded relationship raises a <code>MissingGreenlet</code> error. You'd need <code>selectinload()</code> or <code>joinedload()</code> explicitly on every query. For this project's flat data model (no complex relationships between tables), explicit separate queries are cleaner and more readable than managing async eager loading strategies. Simplicity over abstraction when it fits.</div>
+    </div>
+
+  </div>
+
+  <!-- ══ FOOTER ══════════════════════════════════════ -->
+  <div style="text-align:center;padding:40px 0 20px;color:var(--muted);font-size:11px;border-top:1px solid var(--border);margin-top:40px;">
+    <strong>Portfolio Website — Full-Stack Interview Prep</strong> · Natasha Shyamsundar Oza · February 2026<br>
+    <span style="color:#3b82f6;">github.com/Natasha-Oza-41/portfolio-website</span>
+  </div>
+
+</div>
+
+<div class="no-print" style="position:fixed;bottom:24px;right:24px;z-index:1000;">
+  <button onclick="window.print()" style="background:#2563eb;color:white;border:none;padding:14px 24px;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 4px 15px rgba(37,99,235,0.4);">
+    ⬇ Save as PDF
+  </button>
+</div>
+
+</body>
+</html>
